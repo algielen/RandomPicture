@@ -3,5 +3,13 @@
   "extends": [
     "config:recommended",
     ":timezone(Europe/Brussels)"
+  ],
+  "packageRules": [
+    {
+      "description": "Group all minor/patch updates into one big PR so CI runs once per batch instead of once per dependency; majors still get their own PRs.",
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "All dependency updates (minor/patch)",
+      "groupSlug": "all-minor-patch"
+    }
   ]
 }
